@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="center">
+        <div id="mainpage" class="list">
+
+            <h1><b id="text">Dias até o natal</b></h1>
+            <h1><small id="timer">...</small></h1>
+
+            
+
+            <!-- aqui fica o link-->
+        </div>
+    </div>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+
+        }
+
+        .center {
+            color: darkgray;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+    </style>
+
+
+    <script>
+
+
+        const December = 11;
+
+        let Date_now = new Date();
+        let currYear = Date_now.getFullYear();
+        let target_year = Number(currYear);
+        let month = Date_now.getMonth();
+        let day = Date_now.getDate();
+        let DaytoFuckYouself = null;
+
+        function ThatHolidaySpiritHaveLoveForTheNext(){
+            mainpage.innerHTML+= '<video autoplay loop src="ohvaisefuder.mp4"></video>';
+        }
+
+        function change() {
+            text.innerHTML = "Oh vai se fuder o natal já acabou";
+            ThatHolidaySpiritHaveLoveForTheNext();
+        }
+
+        function makeTheGoFuckYourSelfTimer() {
+            
+            if(day>26 && month==December){
+                target_year +=1;
+            }
+
+            DaytoFuckYouself = new Date(`Dec 25, ${target_year} 00:00:00`).getTime();
+
+            var count = setInterval(() => {
+                
+                let now = new Date().getTime();
+
+                let dis = DaytoFuckYouself - now;
+
+                let days = Math.floor(dis / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((dis % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((dis % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((dis % (1000 * 60)) / 1000);
+
+                timer.innerHTML = `${days}Dias - ${hours}Horas - ${minutes}Minutos - ${seconds}segundos`;
+
+                if(dis<0){
+                    clearInterval(count);
+                    change();
+                }
+
+            }, 1000);
+
+
+        }
+
+        if(day === 25 && month === December){
+            text.innerHTML = "OH Tudo de bom pra você o natal ta ai";
+            mainpage.innerHTML+='<iframe width="420" height="315"src="https://www.youtube.com/watch?v=KYXE03qIlGM"></iframe>';
+        }else if (day === 26 && month === December) {
+            change();
+        } else {
+            makeTheGoFuckYourSelfTimer();
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
